@@ -1,20 +1,12 @@
 import 'dotenv/config';
 import { drizzleAdapter } from '@better-auth/drizzle-adapter';
 import { betterAuth } from 'better-auth';
-import { APIError } from 'better-auth/api';
 import { account, session, user, verification } from './db/auth-schema';
 import { db } from './db/db';
 import { authBaseUrl, webOrigin } from './public-url';
+import { ucrEmail } from './ucr-email';
 
-function assertUcrEmail(email: string | null | undefined) {
-  const normalized = email?.trim().toLowerCase() ?? '';
-  if (!normalized.endsWith('@ucr.edu')) {
-    throw new APIError('FORBIDDEN', {
-      message: 'Sign in with a ucr.edu Google account.',
-    });
-  }
-  return normalized;
-}
+const ucrOnly = 'Sign in with a ucr.edu or student.ucr.edu Google account.';
 
 export const auth = betterAuth({
   baseURL: authBaseUrl(),
@@ -28,16 +20,24 @@ export const auth = betterAuth({
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID || 'missing',
       clientSecret: process.env.GOOGLE_CLIENT_SECRET || 'missing',
-      hd: 'ucr.edu',
       prompt: 'select_account',
+    },
+  },
+  user: {
+    // Runs on Google sign-in, account link, and user creation. The email is the only check.
+    validateUserInfo: ({ user: candidate }) => {
+      if (!ucrEmail(candidate.email)) {
+        return { error: 'ucr_email_required', errorDescription: ucrOnly };
+      }
     },
   },
   databaseHooks: {
     user: {
       create: {
-        before: async (user) => {
-          const email = assertUcrEmail(user.email);
-          return { data: { ...user, email } };
+        before: async (created) => {
+          const email = ucrEmail(created.email);
+          if (!email) return false;
+          return { data: { ...created, email } };
         },
       },
     },

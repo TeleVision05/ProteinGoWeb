@@ -28,7 +28,7 @@ export function LoginPage() {
   }, []);
 
   useEffect(() => {
-    if (failed) toast.error('Sign-in stopped. Use the Google account for your ucr.edu address.');
+    if (failed) toast.error('Sign-in stopped. Use a ucr.edu or student.ucr.edu Google account.');
   }, [failed]);
 
   useEffect(() => {
@@ -60,7 +60,7 @@ export function LoginPage() {
             Walk campus, find a protein where it was placed, and catch it when you are close enough to see it in AR.
           </p>
         </div>
-        <p className="text-sm text-primary-foreground/60">Google sign-in is limited to ucr.edu accounts.</p>
+        <p className="text-sm text-primary-foreground/60">Google sign-in is limited to ucr.edu and student.ucr.edu accounts.</p>
       </section>
       <section className="grid place-items-center px-6 py-16">
         <div className="w-full max-w-sm">

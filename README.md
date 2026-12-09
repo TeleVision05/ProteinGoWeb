@@ -90,7 +90,7 @@ CI (`.github/workflows/ci.yml`) runs the typecheck, tests and builds on every pu
 Server settings live in `apps/server/.env` (see `.env.example`):
 
 - `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `WEB_ORIGIN`
-- `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`: Google sign-in, restricted to ucr.edu accounts
+- `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`: Google sign-in, restricted to @ucr.edu and @student.ucr.edu
 - `ADMIN_EMAILS`: comma-separated addresses that can open `/admin`
 - `R2_*`: Cloudflare R2 for model storage; leave blank to store files on local disk (`apps/server/uploads`)
 - `DEV_BYPASS_AUTH`, `DEV_BYPASS_EMAIL`, `DEV_STUDENT_EMAIL`: dev sign-in (refused when `NODE_ENV=production`)
