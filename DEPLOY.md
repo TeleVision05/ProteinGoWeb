@@ -68,7 +68,7 @@ For a real class, change the test setup:
    - Authorized JavaScript origin: `https://<your-domain>`
 3. Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `ADMIN_EMAILS` (comma-separated ucr.edu addresses).
 
-The app only accepts `@ucr.edu` accounts (see `apps/server/src/auth.ts`).
+The app only accepts `@ucr.edu` and `@student.ucr.edu` accounts (see `apps/server/src/ucr-email.ts`).
 
 ### Model storage (R2)
 
